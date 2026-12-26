@@ -25,7 +25,13 @@ const addTasks = (task) => {
   
 }
 
-// const listTask
+const listTasks = () => {
+  const tasks = loadTask();
+  
+  tasks.forEach((task,index) => {
+    console.log(index + 1, " ", task.task);
+  })
+}
 
 if (command === "add") {
   addTasks(argument);

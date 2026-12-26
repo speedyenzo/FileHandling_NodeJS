@@ -12,12 +12,14 @@ const loadTask = () => {
   }
 }
 
+const tasks = loadTask();
+
+
 const saveTask = (tasks) => {
   fs.writeFileSync(filePath,(JSON.stringify(tasks)));
 }
 
 const addTasks = (task) => {
-  const tasks = loadTask();
   const _id = Date.now();
   tasks.push({_id,task});
   saveTask(tasks);
@@ -26,11 +28,16 @@ const addTasks = (task) => {
 }
 
 const listTasks = () => {
-  const tasks = loadTask();
-  
   tasks.forEach((task,index) => {
     console.log(index + 1, " ", task.task);
   })
+}
+
+const removeTask = (args) => {
+  const newTasks = tasks.filter(task => {
+    return task.task !== args;
+  })
+  saveTask(newTasks);
 }
 
 if (command === "add") {
@@ -38,5 +45,5 @@ if (command === "add") {
 } else if (command === "list") {
   listTasks();
 } else if (command === "remove") {
-  removeTask(task);
+  removeTask(argument);
 }
